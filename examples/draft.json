@@ -1,0 +1,13 @@
+{
+  "title": "先定义问题，再验证结果",
+  "grade": "B",
+  "grade_reason": "有参考价值，当前未安排近期应用",
+  "summary": "示例内容强调先说明要解决的问题，再用实际结果验证。",
+  "takeaways": [
+    {"point": "先写清问题", "application": "目标不明确时适用", "action": "列出一个可以核对的验收条件", "basis": "00:00–00:05，示例原文"}
+  ],
+  "chapters": [
+    {"title": "定义与验证", "first": 0, "last": 1, "paragraph_starts": [0, 1]}
+  ],
+  "notes": "这是虚构的格式示例，片段序号必须按实际source.json修改，不能直接套到其他视频。"
+}
