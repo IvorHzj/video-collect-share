@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Video Collect · 首次配置</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><main>
+<header><div class="brand"><span class="mark">V</span> VIDEO COLLECT <span class="beta">分享版 · Beta</span></div><h1>让看过的内容，<br>成为找得到的笔记。</h1><p class="intro">准备笔记库，连接需要的平台。以后把链接交给 AI，就能整理进你的 Obsidian。无需 WorkBuddy。</p></header>
+<div class="layout"><section class="steps">
+<article class="card"><div class="step">00 · 准备笔记应用</div><h2>已有 Obsidian 就直接继续</h2>
+<p id="obsidian-status">正在检测本机系统和常见安装位置…</p>
+<details id="download-options"><summary>没有安装？下载适合这台电脑的版本</summary>
+<label for="install-target">安装包版本（自动推荐，也可选择）</label><select id="install-target"><option value="">请选择系统版本</option></select>
+<button id="resolve-installer">获取推荐安装包</button><p id="installer-result" class="hint"></p>
+<a id="installer-link" class="button-link" hidden target="_blank" rel="noopener noreferrer">下载官方安装包</a>
+<p class="hint">从 Obsidian 官方发布源取得当前稳定版；下载后按系统安装提示完成。不会覆盖已有应用或自动执行安装器。</p>
+<a href="https://obsidian.md/download" target="_blank" rel="noopener noreferrer">打开 Obsidian 官方下载页</a></details></article>
+<article class="card"><div class="step">01 · 保存位置</div><h2>选择笔记放在哪里</h2>
+<form id="config-form"><label for="vault-list">已在本机打开的库</label><select id="vault-list"><option value="">选择已有库，或浏览文件夹</option></select>
+<label for="vault">已有库文件夹</label><div class="input-action"><input id="vault" required placeholder="库根目录，其中有 .obsidian 文件夹" autocomplete="off"><button id="pick-vault" type="button">浏览文件夹</button></div>
+<details><summary>还没有笔记库？创建独立的新库</summary><label for="new-vault">新库完整路径</label><input id="new-vault" autocomplete="off">
+<div class="button-row"><button id="pick-parent" type="button">选择上级文件夹</button><button id="create-vault" type="button">创建并使用新库</button></div>
+<p class="hint">只创建新的文件夹，已有目录不会被接管。首次在 Obsidian 中使用时，请打开库管理器，选择“打开本地仓库”并选中它。</p></details>
+<div class="row"><div><label for="folder">独立保存文件夹</label><input id="folder" value="视频摘录（分享版）" required></div><div><label for="read-property">已读勾选属性</label><input id="read-property" value="状态" required></div></div>
+<label for="goals">你希望用摘录支持什么事情？（可选）</label><textarea id="goals" rows="3" maxlength="2000" placeholder="例如：准备下月的产品演示，收集用户访谈和方案交付方法。留空时先存B级参考。"></textarea>
+<p class="hint">A级＝能用于你已明确的项目、任务或决策；B级＝参考储备。未知用途默认B级，已读另行勾选。目录和分类说明会随第一条笔记保存到库里。</p>
+<details><summary>网络设置（可选）</summary><label for="proxy">代理地址</label><input id="proxy" placeholder="留空使用当前网络；例如 http://127.0.0.1:端口"></details><button class="primary" type="submit">保存位置</button></form>
+<div class="button-row"><button id="copy-vault" class="subtle">复制库路径</button><a class="button-link subtle" href="obsidian://choose-vault">在 Obsidian 打开库管理器</a></div></article>
+<article class="card"><div class="step">02 · 平台连接</div><h2>用你自己的账号登录</h2><p>公开 YouTube 字幕通常可先尝试，无须强制登录。遇到验证或需要小红书时，再连接对应平台。</p>
+<div class="platform"><div><strong>小红书</strong><span id="xiaohongshu-status">尚未连接</span></div><button data-login="xiaohongshu">打开登录窗口</button><button class="subtle" data-finish="xiaohongshu">保存此会话</button></div>
+<div class="platform"><div><strong>YouTube</strong><span id="youtube-status">可先尝试公开内容</span></div><button data-login="youtube">打开登录窗口</button><button class="subtle" data-finish="youtube">保存此会话</button></div>
+<p class="hint">会打开本工具的独立浏览器。请本人完成扫码、登录或验证码，再保存会话。不会读取你平时浏览器的全部 Cookie。</p><button id="browser-install" class="subtle">准备登录窗口（首次下载）</button></article>
+<article class="card"><div class="step">03 · 试一条链接</div><h2>确认能取得真正的正文</h2><form id="prepare-form"><label for="url">YouTube 或小红书链接</label><input id="url" type="url" required placeholder="https://…" autocomplete="off"><button class="primary" type="submit">测试并准备文字稿</button></form>
+<p class="hint">无字幕视频可选用本地语音转写，首次需要下载依赖和模型。</p><button id="asr-install" class="subtle">准备本地转写（可选）</button><div id="result" class="result" hidden></div><button id="copy-prompt" hidden>复制给 AI 的下一步</button></article>
+</section><aside><div class="aside-box"><span class="eyebrow">一条链接，四种收获</span><ul><li><b>A级 · 近期应用</b><span>用于本人已明确的项目、任务或决策，写明具体用法</span></li><li><b>B级 · 参考储备</b><span>有参考价值但近期用途未明确，不表示低质量或已读</span></li><li><b>核心启示与分章全文</b><span>判断、条件、下一步；按真实时间定位，保留完整原文</span></li><li><b>已读勾选</b><span>独立的阅读状态，重复收藏保留勾选和手写备注</span></li></ul><hr><p>采集与转写在本机运行，不依赖 WorkBuddy。摘要由安装了配套 Skill、能执行本地脚本的 AI 客户端完成。</p><p class="hint">账号会话只保存在这台电脑。分享仓库和下载包不包含你的登录信息。</p></div>
+<div class="aside-box compact"><strong>已有收藏</strong><p id="count">尚未选择库</p><button id="refresh-index" class="subtle">刷新目录阅读状态</button></div></aside></div>
+<div id="status" role="status" aria-live="polite">正在读取配置…</div><footer>Video Collect Share · 本机运行 · 无需 WorkBuddy</footer>
+</main></body></html>
