@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Collect Share"
+  short_description: "视频摘录到 Obsidian，含独立配置与平台登录引导"
+  default_prompt: "使用 $video-collect-share 摘录这条视频，保留 A/B 分类、核心启示、分章文字稿和原生已读勾选。"
