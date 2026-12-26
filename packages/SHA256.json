@@ -1,0 +1,17 @@
+{
+  "filename": "video-collect-share-0.2.2.zip",
+  "bytes": 68029,
+  "sha256": "3aa2c5334017ffceab29c9e5b759876675a70ff0ea703b5d185d5b2305f0c6fe",
+  "source_files": 37,
+  "personal_identity_matches": 0,
+  "secret_pattern_matches": 0,
+  "runtime_data_included": false,
+  "git_metadata_included": false,
+  "archive_comment_empty": true,
+  "member_comments_empty": true,
+  "manual_included": true,
+  "privacy_note_included": true,
+  "synthetic_invalid_url_fixture_allowlisted": true,
+  "latest_filename": "video-collect-share-latest.zip",
+  "payload_version": "0.2.2"
+}
